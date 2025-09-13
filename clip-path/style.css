@@ -86,7 +86,7 @@ main img {
 @property --position {
     syntax: "<percentage>";
     inherits: false;
-    initial-value: 60%;
+    initial-value: 0%;
 }
 
 .clip-path_two img {
@@ -97,8 +97,8 @@ main img {
     position: absolute;
     inset: 0;
     background-color: aqua;
-    mask-image: linear-gradient(90deg, #000 calc(var(--position) - var(--size)), #0000 calc(var(--position)));
-    mask-size: 10%;
+    mask-image: linear-gradient(to bottom, #000 calc(var(--position) - var(--size)), #0000 calc(var(--position))), linear-gradient(to top, #000 calc(var(--position) - var(--size)), #0000 calc(var(--position)));
+    mask-size: 20% 20%;
     transition: --position 500ms ease-out;
     -webkit-transition: --position 500ms ease-out;
     -moz-transition: --position 500ms ease-out;
