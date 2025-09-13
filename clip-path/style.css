@@ -29,6 +29,20 @@ main {
     flex-wrap: wrap;
 }
 
+.block {
+    margin-top: 3rem;
+    width: min(90vw, 700px);
+    display: grid;
+    place-content: center;
+    border-radius: 30px;
+    padding: 3rem 1.5rem;
+    background-color: #272727;
+    -webkit-border-radius: 30px;
+    -moz-border-radius: 30px;
+    -ms-border-radius: 30px;
+    -o-border-radius: 30px;
+}
+
 .block h3 {
 margin-block: 1rem;
 text-align: center;
