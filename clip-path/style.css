@@ -44,11 +44,11 @@ main {
 }
 
 .block h3 {
-margin-block: 1rem;
-text-align: center;
-text-transform: capitalize;
-color: rgb(118, 205, 255);
-font-size: 1.4rem;
+    margin-block: 1rem;
+    text-align: center;
+    text-transform: capitalize;
+    color: rgb(118, 205, 255);
+    font-size: 1.4rem;
 }
 
 .clip-path_one {
@@ -56,8 +56,60 @@ font-size: 1.4rem;
     height: 500px;
     clip-path: path('M 15, 40 L 350, 40 A 15, 15, 0, 0, 0 365, 25 L 365, 25 A 25, 25, 0, 0, 1 395, 0 L 475, 0 A 28, 28, 0, 0, 1 500, 25 L 500, 480 A 25, 25, 0, 0, 1 480, 500 L 20, 500 A 25, 25, 0, 0, 1 0, 480 L 0, 60 A 25, 25, 0, 0, 1 20, 40  Z');
 }
-.clip-path_one img {
+
+main img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.clip-path_two {
+    outline: 2px solid salmon;
+    height: 400px;
+    width: 400px;
+    position: relative;
+    border-radius: 20px;
+    overflow: clip;
+    --size: 50%;
+    -webkit-border-radius: 20px;
+    -moz-border-radius: 20px;
+    -ms-border-radius: 20px;
+    -o-border-radius: 20px;
+    transition: all 500s ease-in-out;
+    -webkit-transition: all 500s ease-in-out;
+    -moz-transition: all 500s ease-in-out;
+    -ms-transition: all 500s ease-in-out;
+    -o-transition: all 500s ease-in-out;
+    clip-path: polygon(20% 0, 80% 0, 100% 50%, 80% 100%, 20% 100%, 0% 50%);
+}
+
+@property --position {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 60%;
+}
+
+.clip-path_two img {
+    border: 2px;
+}
+
+.clip-path_two .image-cover {
+    position: absolute;
+    inset: 0;
+    background-color: aqua;
+    mask-image: linear-gradient(90deg, #000 calc(var(--position) - var(--size)), #0000 calc(var(--position)));
+    transition: --position 500ms ease-out;
+    -webkit-transition: --position 500ms ease-out;
+    -moz-transition: --position 500ms ease-out;
+    -ms-transition: --position 500ms ease-out;
+    -o-transition: --position 500ms ease-out;
+}
+
+.clip-path_two:hover .image-cover {
+    --position: calc(100% + var(--size));
+    transition: --position 500ms ease-out;
+    -webkit-transition: --position 500ms ease-out;
+    -moz-transition: --position 500ms ease-out;
+    -ms-transition: --position 500ms ease-out;
+    -o-transition: --position 500ms ease-out;
 }
